@@ -9,6 +9,7 @@
  * - Large codebase simulation
  */
 
+import { pathToFileURL } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -637,6 +638,6 @@ export async function runPerformanceBenchmark(): Promise<void> {
 /**
  * CLI entry point for running benchmark
  */
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runPerformanceBenchmark().catch(console.error);
 }

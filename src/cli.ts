@@ -25,7 +25,7 @@
 import { Command } from 'commander';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CodeIndexer, DependencyResolver, FileDiscovery } from './core/index.js';
 import type { ProjectIndex, FilterOptions } from './types/index.js';
 import { findProjectRoot, findIndexFile } from './utils/find-project-root.js';
@@ -574,7 +574,7 @@ export async function runCli(args: string[] = process.argv): Promise<void> {
 }
 
 // If this module is being run directly, execute the CLI
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runCli().catch((error) => {
     console.error('CLI error:', error);
     process.exit(1);
